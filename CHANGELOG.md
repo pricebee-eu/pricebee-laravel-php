@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.0
+
+- Needs `pricebee/pricebee-php` 1.1: `PriceBee::deactivateOffers()` and `PriceBee::activateOffers()` take offers off PriceBee at once and bring them back.
+
 ## 1.0.2
 
 - `PRICEBEE_BASE_URL` (`pricebee.base_url`): call any PriceBee API, e.g. a local or staging one; wins over the site. `php artisan about` shows the API address.
