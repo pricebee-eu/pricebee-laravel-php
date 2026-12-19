@@ -1,0 +1,46 @@
+<?php
+
+declare(strict_types=1);
+
+namespace PriceBee\Laravel;
+
+use Illuminate\Support\ServiceProvider;
+use PriceBee\PriceBee;
+use PriceBee\Webhooks\WebhookReceiver;
+
+final class PriceBeeServiceProvider extends ServiceProvider
+{
+    public function register(): void
+    {
+        $this->mergeConfigFrom(__DIR__.'/../config/pricebee.php', 'pricebee');
+
+        $this->app->singleton(PriceBee::class, function ($app) {
+            $config = $app['config']['pricebee'];
+            if (empty($config['token'])) {
+                throw new \RuntimeException('Set PRICEBEE_TOKEN (config pricebee.token) to call the PriceBee API.');
+            }
+
+            return new PriceBee((string) $config['token'], [
+                'site' => (string) ($config['site'] ?: 'lt'),
+                'timeout' => (float) $config['timeout'],
+            ]);
+        });
+
+        $this->app->singleton(WebhookReceiver::class, function ($app) {
+            $webhook = $app['config']['pricebee.webhook'];
+
+            return new WebhookReceiver(array_values(array_filter([$webhook['secret'] ?? null, $webhook['previous_secret'] ?? null])));
+        });
+    }
+
+    public function boot(): void
+    {
+        if ($this->app->runningInConsole()) {
+            $this->publishes([__DIR__.'/../config/pricebee.php' => config_path('pricebee.php')], 'pricebee-config');
+        }
+
+        if (! empty(config('pricebee.webhook.secret')) && ! $this->app->routesAreCached()) {
+            $this->loadRoutesFrom(__DIR__.'/../routes/webhook.php');
+        }
+    }
+}

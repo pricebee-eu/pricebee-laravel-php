@@ -1,0 +1,36 @@
+<?php
+
+return [
+
+    // The shop's API token, from the PriceBee partner panel's API page
+    'token' => env('PRICEBEE_TOKEN'),
+
+    // Your country's PriceBee site: lt, lv, ee or es. Links in the answers point to it.
+    'site' => env('PRICEBEE_SITE', 'lt'),
+
+    // Seconds per request
+    'timeout' => env('PRICEBEE_TIMEOUT', 10),
+
+    'webhook' => [
+        // The webhook's secret, from the partner panel's Webhooks page. The route below is
+        // registered only when it's set.
+        'secret' => env('PRICEBEE_WEBHOOK_SECRET'),
+
+        // While rotating: the old secret, still accepted for the 24 hours PriceBee signs with both
+        'previous_secret' => env('PRICEBEE_WEBHOOK_PREVIOUS_SECRET'),
+
+        // The URL path PriceBee posts to: https://your-shop.example/pricebee/webhook
+        'path' => env('PRICEBEE_WEBHOOK_PATH', 'pricebee/webhook'),
+
+        // Middleware for the route, e.g. ['throttle:60,1']. No session or CSRF: it's signed.
+        'middleware' => [],
+
+        // How long a handled event's id is remembered, so a retry isn't handled twice (seconds;
+        // PriceBee retries for about 6 hours). 0 to handle every delivery.
+        'remember_events_for' => 60 * 60 * 24,
+
+        // The cache store for that; null for the default one
+        'cache_store' => null,
+    ],
+
+];
