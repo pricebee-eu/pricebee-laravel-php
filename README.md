@@ -22,8 +22,15 @@ PRICEBEE_TOKEN=your-token
 PRICEBEE_SITE=lt   # your country's site: lt, lv, ee or es
 ```
 
-`php artisan about` shows a PriceBee section: the site, whether the token is set (never the token
-itself) and the webhook route.
+To call another PriceBee, e.g. a local or staging one, set the API's full base URL instead; it wins
+over the site:
+
+```dotenv
+PRICEBEE_BASE_URL=http://pricebee.test/api/v1/shop
+```
+
+`php artisan about` shows a PriceBee section: the API address it calls, whether the token is set
+(never the token itself) and the webhook route.
 
 To change more (the webhook path, its middleware, the cache), publish the config:
 
