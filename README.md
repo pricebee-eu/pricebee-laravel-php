@@ -10,7 +10,7 @@ Built on [`pricebee/pricebee-php`](https://github.com/pricebee-eu/pricebee-php);
 everything the client returns. Laravel 12 or 13.
 
 ```bash
-composer require pricebee/pricebee-php-laravel
+composer require pricebee/pricebee-laravel-php
 ```
 
 ## Setup

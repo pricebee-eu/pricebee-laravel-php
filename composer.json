@@ -1,10 +1,10 @@
 {
-    "name": "pricebee/pricebee-php-laravel",
+    "name": "pricebee/pricebee-laravel-php",
     "description": "Laravel integration for the PriceBee Shop API: site search, market prices and webhooks as Laravel events",
     "type": "library",
     "license": "MIT",
     "keywords": ["pricebee", "laravel", "price comparison", "search", "market prices", "webhooks"],
-    "homepage": "https://github.com/pricebee-eu/pricebee-php-laravel",
+    "homepage": "https://github.com/pricebee-eu/pricebee-laravel-php",
     "require": {
         "php": "^8.2",
         "illuminate/support": "^12.0 || ^13.0",
