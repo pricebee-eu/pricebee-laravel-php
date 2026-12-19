@@ -62,6 +62,14 @@ PriceBee::deactivateOffers(['SKU-4471'], holdHours: 6); // stays down 6 hours ev
 PriceBee::activateOffers(['SKU-4471']);                 // back in stock
 ```
 
+Your feeds and how their recent imports went (a token allowed **Feed status**):
+
+```php
+foreach (PriceBee::feeds() as $feed) {
+    $feed->lastImport()?->succeeded(); // and ->reason, ->error, ->offersRead, ...
+}
+```
+
 Or inject `PriceBee\PriceBee` wherever you need it; the container gives you one configured client.
 Errors are exceptions: see the client's README.
 
