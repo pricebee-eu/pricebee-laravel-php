@@ -22,10 +22,11 @@ final class PriceBeeServiceProvider extends ServiceProvider
                 throw new \RuntimeException('Set PRICEBEE_TOKEN (config pricebee.token) to call the PriceBee API.');
             }
 
-            return new PriceBee((string) $config['token'], [
+            return new PriceBee((string) $config['token'], array_filter([
                 'site' => (string) ($config['site'] ?: 'lt'),
+                'base_url' => $config['base_url'] ?? null,
                 'timeout' => (float) $config['timeout'],
-            ]);
+            ], fn ($value) => $value !== null && $value !== ''));
         });
 
         $this->app->singleton(WebhookReceiver::class, function ($app) {
@@ -42,7 +43,7 @@ final class PriceBeeServiceProvider extends ServiceProvider
 
             // php artisan about: whether it's set up, without reading .env
             AboutCommand::add('PriceBee', fn () => [
-                'Site' => 'pricebee.'.(config('pricebee.site') ?: 'lt'),
+                'API' => config('pricebee.base_url') ?: 'https://pricebee.'.(config('pricebee.site') ?: 'lt').'/api/v1/shop',
                 'Token' => empty(config('pricebee.token')) ? '<fg=yellow;options=bold>NOT SET</>' : '<fg=green;options=bold>SET</>',
                 'Webhook' => empty(config('pricebee.webhook.secret')) ? 'OFF (no PRICEBEE_WEBHOOK_SECRET)' : 'POST /'.ltrim((string) config('pricebee.webhook.path'), '/'),
                 'Version' => InstalledVersions::isInstalled('pricebee/pricebee-laravel-php')

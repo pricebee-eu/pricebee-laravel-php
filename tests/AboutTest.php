@@ -14,7 +14,7 @@ final class AboutTest extends TestCase
         $about = json_decode(Artisan::output(), true);
 
         // "PriceBee" becomes price_bee in the JSON
-        $this->assertSame(['site' => 'pricebee.lv', 'token' => 'SET', 'webhook' => 'POST /pricebee/webhook'], array_intersect_key($about['price_bee'], array_flip(['site', 'token', 'webhook'])));
+        $this->assertSame(['api' => 'https://pricebee.lv/api/v1/shop', 'token' => 'SET', 'webhook' => 'POST /pricebee/webhook'], array_intersect_key($about['price_bee'], array_flip(['api', 'token', 'webhook'])));
         $this->assertStringNotContainsString('test-token', Artisan::output());
     }
 }

@@ -8,6 +8,10 @@ return [
     // Your country's PriceBee site: lt, lv, ee or es. Links in the answers point to it.
     'site' => env('PRICEBEE_SITE', 'lt'),
 
+    // The API's full base URL instead of the site's, e.g. a local or staging PriceBee:
+    // http://pricebee.test/api/v1/shop. Wins over the site when set.
+    'base_url' => env('PRICEBEE_BASE_URL'),
+
     // Seconds per request
     'timeout' => env('PRICEBEE_TIMEOUT', 10),
 

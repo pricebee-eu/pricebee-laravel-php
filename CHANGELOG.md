@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2
+
+- `PRICEBEE_BASE_URL` (`pricebee.base_url`): call any PriceBee API, e.g. a local or staging one; wins over the site. `php artisan about` shows the API address.
+
 ## 1.0.1
 
 - A PriceBee section in `php artisan about`: site, token set or not, webhook route, version.
