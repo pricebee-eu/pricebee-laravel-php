@@ -1,0 +1,20 @@
+<?php
+
+declare(strict_types=1);
+
+namespace PriceBee\Laravel\Tests;
+
+use Illuminate\Support\Facades\Artisan;
+
+final class AboutTest extends TestCase
+{
+    public function test_artisan_about_says_whether_it_is_set_up(): void
+    {
+        Artisan::call('about', ['--json' => true]);
+        $about = json_decode(Artisan::output(), true);
+
+        // "PriceBee" becomes price_bee in the JSON
+        $this->assertSame(['site' => 'pricebee.lv', 'token' => 'SET', 'webhook' => 'POST /pricebee/webhook'], array_intersect_key($about['price_bee'], array_flip(['site', 'token', 'webhook'])));
+        $this->assertStringNotContainsString('test-token', Artisan::output());
+    }
+}
