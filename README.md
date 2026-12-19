@@ -22,6 +22,9 @@ PRICEBEE_TOKEN=your-token
 PRICEBEE_SITE=lt   # your country's site: lt, lv, ee or es
 ```
 
+`php artisan about` shows a PriceBee section: the site, whether the token is set (never the token
+itself) and the webhook route.
+
 To change more (the webhook path, its middleware, the cache), publish the config:
 
 ```bash

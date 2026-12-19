@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+- A PriceBee section in `php artisan about`: site, token set or not, webhook route, version.
+
 ## 1.0.0
 
 - `PriceBee` facade and container binding, configured from `.env` (`PRICEBEE_TOKEN`, `PRICEBEE_SITE`).

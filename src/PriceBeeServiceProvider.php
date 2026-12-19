@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace PriceBee\Laravel;
 
+use Composer\InstalledVersions;
+use Illuminate\Foundation\Console\AboutCommand;
 use Illuminate\Support\ServiceProvider;
 use PriceBee\PriceBee;
 use PriceBee\Webhooks\WebhookReceiver;
@@ -37,6 +39,16 @@ final class PriceBeeServiceProvider extends ServiceProvider
     {
         if ($this->app->runningInConsole()) {
             $this->publishes([__DIR__.'/../config/pricebee.php' => config_path('pricebee.php')], 'pricebee-config');
+
+            // php artisan about: whether it's set up, without reading .env
+            AboutCommand::add('PriceBee', fn () => [
+                'Site' => 'pricebee.'.(config('pricebee.site') ?: 'lt'),
+                'Token' => empty(config('pricebee.token')) ? '<fg=yellow;options=bold>NOT SET</>' : '<fg=green;options=bold>SET</>',
+                'Webhook' => empty(config('pricebee.webhook.secret')) ? 'OFF (no PRICEBEE_WEBHOOK_SECRET)' : 'POST /'.ltrim((string) config('pricebee.webhook.path'), '/'),
+                'Version' => InstalledVersions::isInstalled('pricebee/pricebee-laravel-php')
+                    ? (string) InstalledVersions::getPrettyVersion('pricebee/pricebee-laravel-php')
+                    : 'unknown',
+            ]);
         }
 
         if (! empty(config('pricebee.webhook.secret')) && ! $this->app->routesAreCached()) {
