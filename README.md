@@ -54,6 +54,14 @@ foreach (PriceBee::allMarketPrices() as $prices) {
 }
 ```
 
+When an offer sells out, take it off PriceBee at once instead of waiting for your next feed import
+(a token allowed **Offer availability**, free on every plan):
+
+```php
+PriceBee::deactivateOffers(['SKU-4471'], holdHours: 6); // stays down 6 hours even if your feed still lists it
+PriceBee::activateOffers(['SKU-4471']);                 // back in stock
+```
+
 Or inject `PriceBee\PriceBee` wherever you need it; the container gives you one configured client.
 Errors are exceptions: see the client's README.
 
