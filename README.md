@@ -1,4 +1,4 @@
-# PriceBee for Laravel
+# PriceBee for Laravel (PHP)
 
 Laravel integration for the PriceBee Shop API, for shops listed on PriceBee
 ([pricebee.lt](https://pricebee.lt), [pricebee.lv](https://pricebee.lv),
@@ -10,7 +10,7 @@ Built on [`pricebee/pricebee-php`](https://github.com/pricebee-eu/pricebee-php);
 everything the client returns. Laravel 12 or 13.
 
 ```bash
-composer require pricebee/pricebee-laravel
+composer require pricebee/pricebee-php-laravel
 ```
 
 ## Setup
