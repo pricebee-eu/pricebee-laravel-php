@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.0
+
+- Needs `pricebee/pricebee-php` 1.5: `me()`, visitor ids and click tracking (`search(visitorId:, trackClicks:)`, `searchClick()`) and `searchInsights()` and the facade lists them; README examples.
+
 ## 1.3.0
 
 - The User-Agent names this package and Laravel's version (`pricebee-laravel-php/1.3.0 Laravel/12.40.1`), plus `PRICEBEE_USER_AGENT` for your own integration's name. Needs `pricebee/pricebee-php` 1.3.

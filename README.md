@@ -77,6 +77,32 @@ foreach (PriceBee::feeds() as $feed) {
 }
 ```
 
+Who the token is and the searches left this month (free, any token):
+
+```php
+$me = PriceBee::me();
+$me->can('search:read');
+echo $me->shopTitle, ': ', $me->searchesLeft(), ' searches left';
+```
+
+Tell one visitor's searches from another's, and report the results they open (from your server, never
+the browser: the token must stay secret). Clicks are free:
+
+```php
+$results = PriceBee::search($q, visitorId: \PriceBee\PriceBee::visitorId(session()->getId(), $secret), trackClicks: true);
+// keep $results->searchId with the page; when a visitor opens a result:
+PriceBee::searchClick($searchId, $result->externalId, position: 1);
+```
+
+What your visitors searched and clicked over the last 30 days (up to 90): the top queries, the ones
+that found nothing and the ones nobody clicked:
+
+```php
+foreach (PriceBee::searchInsights(30)->foundNothing as $stats) {
+    echo $stats->query, ': ', $stats->searches, PHP_EOL;
+}
+```
+
 Or inject `PriceBee\PriceBee` wherever you need it; the container gives you one configured client.
 Errors are exceptions: see the client's README.
 
