@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.0
+
+- The User-Agent names this package and Laravel's version (`pricebee-laravel-php/1.3.0 Laravel/12.40.1`), plus `PRICEBEE_USER_AGENT` for your own integration's name. Needs `pricebee/pricebee-php` 1.3.
+
 ## 1.2.0
 
 - Needs `pricebee/pricebee-php` 1.2: `PriceBee::feeds()` lists your feeds with their recent imports.

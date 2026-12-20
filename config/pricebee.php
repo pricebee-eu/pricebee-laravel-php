@@ -15,6 +15,10 @@ return [
     // Seconds per request
     'timeout' => env('PRICEBEE_TIMEOUT', 10),
 
+    // Your integration's name for the User-Agent, e.g. my-shop-sync/2.1 (this package adds its own
+    // and Laravel's version): it helps PriceBee help you when something goes wrong
+    'user_agent' => env('PRICEBEE_USER_AGENT'),
+
     'webhook' => [
         // The webhook's secret, from the partner panel's Webhooks page. The route below is
         // registered only when it's set.

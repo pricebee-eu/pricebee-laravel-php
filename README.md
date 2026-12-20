@@ -22,6 +22,13 @@ PRICEBEE_TOKEN=your-token
 PRICEBEE_SITE=lt   # your country's site: lt, lv, ee or es
 ```
 
+To name your integration in the requests' User-Agent (it helps PriceBee help you when something
+goes wrong; this package already adds its own name and Laravel's version):
+
+```dotenv
+PRICEBEE_USER_AGENT=my-shop-sync/2.1
+```
+
 To call another PriceBee, e.g. a local or staging one, set the API's full base URL instead; it wins
 over the site:
 
