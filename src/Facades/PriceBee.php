@@ -7,9 +7,9 @@ namespace PriceBee\Laravel\Facades;
 use Illuminate\Support\Facades\Facade;
 
 /**
- * @method static \PriceBee\Search\SearchResults search(string $query, int $page = 1, int $perPage = 20, ?float $minPrice = null, ?float $maxPrice = null, ?string $visitorId = null, bool $trackClicks = false)
+ * @method static \PriceBee\Search\SearchResults search(string $query, int $page = 1, int $perPage = 20, ?float $minPrice = null, ?float $maxPrice = null, ?string $visitorId = null, bool $trackClicks = false, ?string $role = null)
  * @method static void searchClick(int $searchId, string $externalId, ?int $position = null)
- * @method static \PriceBee\Search\SearchInsights searchInsights(int $days = 30)
+ * @method static \PriceBee\Search\SearchInsights searchInsights(int $days = 30, ?string $role = null)
  * @method static \PriceBee\Account\Me me()
  * @method static string visitorId(string $id, string $secret)
  * @method static \PriceBee\MarketPrices\MarketPricesPage marketPrices(int $page = 1, int $perPage = 100)
