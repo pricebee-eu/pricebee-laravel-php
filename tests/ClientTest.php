@@ -29,6 +29,15 @@ final class ClientTest extends TestCase
         $this->assertSame('http://pricebee.test/api/v1/shop', $baseUrl);
     }
 
+    public function test_the_user_agent_names_the_package_laravel_and_the_apps_integration(): void
+    {
+        $this->app['config']->set('pricebee.user_agent', 'my-shop-sync/2.1');
+        $this->app->forgetInstance(PriceBee::class);
+
+        $options = (new \ReflectionProperty(PriceBee::class, 'options'))->getValue($this->app->make(PriceBee::class));
+        $this->assertMatchesRegularExpression('~^pricebee-laravel-php/\S+ Laravel/'.preg_quote($this->app->version(), '~').' my-shop-sync/2\.1$~', $options['user_agent']);
+    }
+
     public function test_without_a_token_it_says_what_to_set(): void
     {
         $this->app['config']->set('pricebee.token', null);

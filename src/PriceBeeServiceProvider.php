@@ -26,6 +26,7 @@ final class PriceBeeServiceProvider extends ServiceProvider
                 'site' => (string) ($config['site'] ?: 'lt'),
                 'base_url' => $config['base_url'] ?? null,
                 'timeout' => (float) $config['timeout'],
+                'user_agent' => trim(self::userAgent().' '.($config['user_agent'] ?? '')),
             ], fn ($value) => $value !== null && $value !== ''));
         });
 
@@ -34,6 +35,19 @@ final class PriceBeeServiceProvider extends ServiceProvider
 
             return new WebhookReceiver(array_values(array_filter([$webhook['secret'] ?? null, $webhook['previous_secret'] ?? null])));
         });
+    }
+
+    /** pricebee-laravel-php/1.3.0 Laravel/12.40.1, after the client's own pricebee-php/x PHP/y */
+    public static function userAgent(): string
+    {
+        return 'pricebee-laravel-php/'.self::version().' Laravel/'.app()->version();
+    }
+
+    private static function version(): string
+    {
+        return InstalledVersions::isInstalled('pricebee/pricebee-laravel-php')
+            ? ltrim((string) InstalledVersions::getPrettyVersion('pricebee/pricebee-laravel-php'), 'v')
+            : 'dev';
     }
 
     public function boot(): void
@@ -46,9 +60,7 @@ final class PriceBeeServiceProvider extends ServiceProvider
                 'API' => config('pricebee.base_url') ?: 'https://pricebee.'.(config('pricebee.site') ?: 'lt').'/api/v1/shop',
                 'Token' => empty(config('pricebee.token')) ? '<fg=yellow;options=bold>NOT SET</>' : '<fg=green;options=bold>SET</>',
                 'Webhook' => empty(config('pricebee.webhook.secret')) ? 'OFF (no PRICEBEE_WEBHOOK_SECRET)' : 'POST /'.ltrim((string) config('pricebee.webhook.path'), '/'),
-                'Version' => InstalledVersions::isInstalled('pricebee/pricebee-laravel-php')
-                    ? (string) InstalledVersions::getPrettyVersion('pricebee/pricebee-laravel-php')
-                    : 'unknown',
+                'Version' => self::version(),
             ]);
         }
 
