@@ -23,13 +23,19 @@ final class PriceBeeServiceProvider extends ServiceProvider
                 throw new \RuntimeException('Set PRICEBEE_TOKEN (config pricebee.token) to call the PriceBee API.');
             }
 
-            return new PriceBee((string) $config['token'], array_filter([
+            $client = new PriceBee((string) $config['token'], array_filter([
                 'site' => (string) ($config['site'] ?: 'lt'),
                 'base_url' => $config['base_url'] ?? null,
                 'timeout' => (float) $config['timeout'],
                 'user_agent' => trim(self::userAgent().' '.($config['user_agent'] ?? '')),
-                'logger' => self::logger($app, $config['log_channel'] ?? null),
             ], fn ($value) => $value !== null && $value !== ''));
+
+            $logger = self::logger($app, $config['log_channel'] ?? null);
+            if ($logger !== null) {
+                $client->setLogger($logger);
+            }
+
+            return $client;
         });
 
         $this->app->singleton(WebhookReceiver::class, function ($app) {

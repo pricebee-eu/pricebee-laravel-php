@@ -43,21 +43,18 @@ final class ClientTest extends TestCase
 
     public function test_it_logs_to_the_default_channel_unless_told_otherwise(): void
     {
-        $this->assertSame($this->app['log'], $this->clientOptions()['logger']);
+        $this->assertSame($this->app['log'], $this->clientLogger());
 
         $this->app['config']->set('logging.channels.pricebee', ['driver' => 'single', 'path' => storage_path('logs/pricebee.log')]);
         $this->app['config']->set('pricebee.log_channel', 'pricebee');
-        $this->assertSame($this->app['log']->channel('pricebee'), $this->clientOptions()['logger']);
+        $this->assertSame($this->app['log']->channel('pricebee'), $this->clientLogger());
 
         $this->app['config']->set('pricebee.log_channel', false);
-        $this->assertArrayNotHasKey('logger', $this->clientOptions());
+        $this->assertInstanceOf(\Psr\Log\NullLogger::class, $this->clientLogger());
     }
 
     public function test_a_failed_request_reaches_the_apps_log(): void
     {
-        if (version_compare(PriceBee::VERSION, '1.8.0', '<')) {
-            $this->markTestSkipped('pricebee/pricebee-php '.PriceBee::VERSION.' has no logger option');
-        }
         $logged = [];
         Event::listen(MessageLogged::class, function (MessageLogged $event) use (&$logged) {
             $logged[] = [$event->level, $event->message];
@@ -77,12 +74,12 @@ final class ClientTest extends TestCase
         $this->assertStringStartsWith('PriceBee API GET search: no answer', $logged[0][1]);
     }
 
-    /** @return array<string, mixed> the options the container's client was built with */
-    private function clientOptions(): array
+    /** The logger the container's client was given (setLogger()) */
+    private function clientLogger(): object
     {
         $this->app->forgetInstance(PriceBee::class);
 
-        return (new \ReflectionProperty(PriceBee::class, 'options'))->getValue($this->app->make(PriceBee::class));
+        return (new \ReflectionProperty(PriceBee::class, 'logger'))->getValue($this->app->make(PriceBee::class));
     }
 
     public function test_without_a_token_it_says_what_to_set(): void
