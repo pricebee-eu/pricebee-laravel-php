@@ -36,8 +36,35 @@ over the site:
 PRICEBEE_BASE_URL=http://pricebee.test/api/v1/shop
 ```
 
+The client logs to your app's default log channel: each request at `debug` (method, path, status,
+duration, a search's `search_id`), refused requests at `warning`, server errors and no answer at
+`error`. Never the token, and a visitor's search text only at `debug`. Which lines you keep follows
+your channel's level: with Laravel's default `LOG_LEVEL=debug` that's every request, with `warning`
+only the problems. To keep PriceBee quieter than the rest of your app, give it a channel of its own
+in `config/logging.php`, e.g. its own file with its own `level`:
+
+```php
+'channels' => [
+    // ...
+    'pricebee' => [
+        'driver' => 'single',
+        'path' => storage_path('logs/pricebee.log'),
+        'level' => 'warning',
+    ],
+],
+```
+
+and name it, or turn PriceBee's logging off:
+
+```dotenv
+PRICEBEE_LOG_CHANNEL=pricebee   # or false for none
+```
+
+A channel that isn't defined doesn't break anything: Laravel logs to its emergency log instead, with
+"Log [pricebee] is not defined".
+
 `php artisan about` shows a PriceBee section: the API address it calls, whether the token is set
-(never the token itself) and the webhook route.
+(never the token itself), the log channel and the webhook route.
 
 To change more (the webhook path, its middleware, the cache), publish the config:
 

@@ -19,6 +19,11 @@ return [
     // and Laravel's version): it helps PriceBee help you when something goes wrong
     'user_agent' => env('PRICEBEE_USER_AGENT'),
 
+    // Where the client logs its requests (debug), refused ones (warning) and failures (error):
+    // null for the app's default log channel, a channel's name (config/logging.php) for its own,
+    // false for none. Never the token; a visitor's search text only at debug.
+    'log_channel' => env('PRICEBEE_LOG_CHANNEL'),
+
     'webhook' => [
         // The webhook's secret, from the partner panel's Webhooks page. The route below is
         // registered only when it's set.
