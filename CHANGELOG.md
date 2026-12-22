@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.0
+
+- The client logs through Laravel: each request at `debug`, refused requests at `warning`, server errors and no answer at `error`, to the default log channel; `PRICEBEE_LOG_CHANNEL` (config `pricebee.log_channel`) for a channel of its own or `false` for none. `php artisan about` shows it. Needs `pricebee/pricebee-php` 1.8.
+
 ## 1.4.0
 
 - Needs `pricebee/pricebee-php` 1.6: `me()`, visitor ids and click tracking (`search(visitorId:, trackClicks:)`, `searchClick()`), the search's `role`, and `searchInsights()` (per role too) and the facade lists them; README examples.

@@ -36,8 +36,18 @@ over the site:
 PRICEBEE_BASE_URL=http://pricebee.test/api/v1/shop
 ```
 
+The client logs to your app's default log channel: each request at `debug` (method, path, status,
+duration, a search's `search_id`), refused requests at `warning`, server errors and no answer at
+`error`. With the usual production log level you see only the problems. Never the token, and a
+visitor's search text only at `debug`. To give PriceBee its own channel from `config/logging.php`,
+or to turn it off:
+
+```dotenv
+PRICEBEE_LOG_CHANNEL=pricebee   # or false for none
+```
+
 `php artisan about` shows a PriceBee section: the API address it calls, whether the token is set
-(never the token itself) and the webhook route.
+(never the token itself), the log channel and the webhook route.
 
 To change more (the webhook path, its middleware, the cache), publish the config:
 
