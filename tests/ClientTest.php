@@ -74,12 +74,12 @@ final class ClientTest extends TestCase
         $this->assertStringStartsWith('PriceBee API GET search: no answer', $logged[0][1]);
     }
 
-    /** The logger the container's client was given (setLogger()) */
+    /** The logger the container's client was given (setLogger()), inside the client's FailSafeLogger */
     private function clientLogger(): object
     {
         $this->app->forgetInstance(PriceBee::class);
 
-        return (new \ReflectionProperty(PriceBee::class, 'logger'))->getValue($this->app->make(PriceBee::class));
+        return (new \ReflectionProperty(PriceBee::class, 'logger'))->getValue($this->app->make(PriceBee::class))->logger;
     }
 
     public function test_without_a_token_it_says_what_to_set(): void
